@@ -1,0 +1,72 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "organization": {
+      "profile": {
+        ".read": true,
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+      },
+      "social_media": {
+        ".read": true,
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+      },
+      "contact": {
+        ".read": true,
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+      }
+    },
+    "periods": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "structures": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "programs": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "events": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "gallery": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "attendance_sessions": {
+      ".read": true,
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS' || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')"
+    },
+    "attendance": {
+      ".read": "auth != null",
+      ".write": true
+    },
+    "correspondence": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS' || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS'"
+    },
+    "meetings": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS' || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS'"
+    },
+    "finance": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'BENDAHARA' || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'BENDAHARA'"
+    },
+    "archives": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'SEKRETARIS' || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')"
+    },
+    "users": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "audit_logs": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+      ".write": "auth != null"
+    }
+  }
+}

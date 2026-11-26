@@ -1,0 +1,8 @@
+{
+  "/galeri/page": "app/galeri/page.js",
+  "/page": "app/page.js",
+  "/program-kerja/page": "app/program-kerja/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/organization/page": "app/dashboard/organization/page.js",
+  "/struktur/page": "app/struktur/page.js"
+}
